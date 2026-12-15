@@ -54,6 +54,8 @@ footer small{display:block;margin-top:12px;opacity:.7;font-size:12px}
 .form-kolom{display:grid;gap:12px}
 .form-kolom label span{display:block;font-size:13px;font-weight:500;color:var(--navy);margin:0 0 5px}
 .form-kolom input{width:100%}
+.manual{margin-top:18px;padding-top:18px;border-top:1px solid #d4e0ee}
+.manual h3{margin:0 0 12px;font-size:16px;color:var(--navy)}
 .kirim-ok{color:#1d6b43;font-weight:500}
 .kirim-error{color:#a32626;font-weight:500}
 .daftar{max-height:560px;overflow:auto;margin-top:6px;padding-right:2px}

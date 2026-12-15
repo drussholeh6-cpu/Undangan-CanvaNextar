@@ -13,7 +13,7 @@ const INK = '#1f2f45';
 const SERIF = "'Playfair Display',Georgia,'Times New Roman',serif";
 const SANS = "Poppins,'Segoe UI',Helvetica,Arial,sans-serif";
 
-export function buildHtml({ nama, link, siteUrl, email }) {
+export function buildHtml({ nama, link, siteUrl }) {
   const site = String(siteUrl || '').replace(/\/$/, '');
   const sapa = nama ? esc(nama) : 'Sobat NEXTAR';
   const logo = (f, alt) =>
@@ -70,7 +70,7 @@ export function buildHtml({ nama, link, siteUrl, email }) {
     <!-- Footer -->
     <tr><td align="center" style="padding:22px 8px 0;font:400 12px/1.7 ${SANS};color:#eef3fb;">
       <span style="display:inline-block;background:${NAVY};color:${GOLD};padding:4px 16px;border-radius:99px;font-weight:600;">Hai’ah Tahfizh Al-Qur’an UIN Malang</span><br>
-      <span style="display:inline-block;margin-top:10px;">Ada kendala? Balas email ini atau hubungi <a href="mailto:${esc(email)}" style="color:#ffffff;">${esc(email)}</a><br>
+      <span style="display:inline-block;margin-top:10px;">Ada kendala? Hubungi panitia.<br>
       <a href="https://instagram.com/htquinmaliki" style="color:#ffffff;">@htquinmaliki</a> &nbsp;·&nbsp; <a href="https://instagram.com/ruangtumbuh_htq" style="color:#ffffff;">@ruangtumbuh_htq</a></span>
     </td></tr>
   </table>
@@ -81,7 +81,7 @@ export function buildHtml({ nama, link, siteUrl, email }) {
 </html>`;
 }
 
-export function buildText({ nama, link, email }) {
+export function buildText({ nama, link }) {
   return `Halo, ${nama || 'Sobat NEXTAR'}!
 
 Terima kasih sudah ikut serta dalam NEXTAR VII. Kamu diundang bergabung ke Team Canva kami.
@@ -90,6 +90,6 @@ Gabung di sini: ${link}
 
 Masuk ke Canva dengan akunmu, lalu pilih "Join team". Link ini khusus peserta, mohon tidak disebarkan.
 
-Ada kendala? Hubungi ${email}
+Ada kendala? Hubungi panitia.
 Hai'ah Tahfizh Al-Qur'an UIN Malang`;
 }
