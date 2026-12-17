@@ -40,6 +40,14 @@ export default function App() {
   const ubah = (email, patch) =>
     setPeserta((l) => l.map((p) => (p.email === email ? { ...p, ...patch } : p)));
 
+  function editPeserta(p, patch) {
+    setPeserta((l) => l.map((x) => (
+      x.email === p.email
+        ? { ...x, ...patch, status: 'belum', waktu: undefined, error: '' }
+        : x
+    )));
+  }
+
   function onImport(data) {
     const ada = new Set(peserta.map((p) => p.email));
     const tambah = data.filter((d) => !ada.has(d.email)).map((d) => ({ ...d, status: 'belum' }));
@@ -109,6 +117,7 @@ export default function App() {
           onKirim={kirimSatuan}
           onSemua={kirimSemua}
           onBerhenti={() => { berhenti.current = true; }}
+          onEdit={editPeserta}
           onHapus={(p) => setPeserta((l) => l.filter((x) => x.email !== p.email))}
           onHapusSemua={hapusSemua}
         />

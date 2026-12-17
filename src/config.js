@@ -1,7 +1,7 @@
 export const CONFIG = {
   eventName: 'NEXTAR VII',
   eventTitle: 'Workshop Editing',
-  tema: '“Dakwah Kreatif di Era Digital: Mengemas Nilai Al-Qur’an melalui Editing”',
+  tema: '“Dakwah Digital: Mengemas Pesan Dakwah Kreatif di Era Digital”',
   email: import.meta.env.VITE_EMAIL || 'htq.uin.maliki.malang@gmail.com',
   instagram: [
     { nama: '@htquinmaliki', url: 'https://instagram.com/htquinmaliki' },

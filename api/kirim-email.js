@@ -70,7 +70,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         from: EMAIL_FROM,
         to: [email],
-        reply_to: EMAIL_REPLY_TO || kontak,
+        reply_to: 'basirahmedia99@gmail.com',
         subject: SUBJECT,
         html: buildHtml(data),
         text: buildText(data),
