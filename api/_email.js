@@ -45,7 +45,7 @@ export function buildHtml({ nama, link, siteUrl }) {
       <table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr>
         <td style="background:#eef6fe;border:1px solid #0e3a6b;border-radius:999px;padding:6px 18px 6px 8px;">
           ${logo('logo-htq.png', 'HTQ')} ${logo('logo-nextar.png', 'NEXTAR')}
-          <span style="display:inline-block;vertical-align:middle;padding-left:8px;font:700 11px/1.3 ${SANS};color:#0b3a6b;letter-spacing:.2px;">HAI'AH TAHFIZH AL-QUR'AN<br><span style="font-weight:400;font-size:9.5px;">UIN MAULANA MALIK IBRAHIM MALANG</span></span>
+          <span style="display:inline-block;vertical-align:middle;padding-left:8px;font-family:Arial,'Segoe UI',Helvetica,sans-serif;font-size:11px;line-height:14px;font-weight:bold;color:#0b3a6b;letter-spacing:.2px;"><strong>HAI'AH TAHFIZH AL-QUR'AN</strong><br><span style="font-family:Arial,'Segoe UI',Helvetica,sans-serif;font-size:9.5px;line-height:12px;font-weight:normal;">UIN MAULANA MALIK IBRAHIM MALANG</span></span>
         </td>
       </tr></table>
       <div style="font:900 52px/1.05 ${SERIF};color:#e8effb;margin:18px 0 0;text-shadow:3px 3px 0 rgba(49,76,115,.55);">NEXTAR VII</div>
@@ -60,8 +60,11 @@ export function buildHtml({ nama, link, siteUrl }) {
       <p style="margin:0 0 14px;">Mohon maaf atas ketidaknyamanan sebelumnya. Silakan <strong>bergabung kembali</strong> ke <strong>Team Canva Pro NEXTAR VII</strong> melalui tombol di bawah ini agar kita dapat berkolaborasi dan melanjutkan praktik <em>digital dakwah</em>.</p>
 
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:22px 0;"><tr><td align="center">
-        <!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="${esc(link)}" style="height:50px;v-text-anchor:middle;width:260px;" arcsize="24%" stroke="f" fillcolor="#7d2ae8"><w:anchorlock/><center style="color:#ffffff;font-family:Arial;font-size:16px;font-weight:bold;">Gabung Team Canva Pro</center></v:roundrect><![endif]-->
-        <!--[if !mso]><!-- --><a class="canva-button" href="${esc(link)}" target="_blank" style="display:inline-block;background:#4f6bd8;background-image:linear-gradient(110deg,#00c4cc 0%,#2d9cdb 35%,#4f6bd8 62%,#7d2ae8 100%);color:#ffffff;text-decoration:none;font:600 16px/1 ${SANS};padding:16px 34px;border-radius:12px;border:0;box-shadow:0 8px 18px rgba(79,107,216,.3);cursor:pointer;">Gabung Team Canva Pro</a><!--<![endif]-->
+        <table role="presentation" width="260" cellspacing="0" cellpadding="0" border="0" style="width:260px;max-width:100%;"><tr>
+          <td align="center" bgcolor="#4f6bd8" style="background:#4f6bd8;border-radius:12px;">
+            <a class="canva-button" href="${esc(link)}" target="_blank" style="display:block;color:#ffffff;text-decoration:none;font-family:Arial,'Segoe UI',Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:bold;padding:16px 20px;border-radius:12px;">Gabung Team Canva Pro</a>
+          </td>
+        </tr></table>
       </td></tr></table>
 
       <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f6f9fd;border:1px solid #d4e0ee;border-radius:12px;"><tr><td style="padding:14px 18px;font:400 13px/1.7 ${SANS};color:#5a6b82;">
