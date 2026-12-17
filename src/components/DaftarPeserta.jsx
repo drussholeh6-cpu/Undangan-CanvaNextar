@@ -8,6 +8,15 @@ export default function DaftarPeserta({ peserta, sibuk, progres, onKirim, onSemu
   const [editEmail, setEditEmail] = useState('');
   const [draft, setDraft] = useState({ nama: '', email: '' });
   const [editError, setEditError] = useState('');
+  const [cari, setCari] = useState('');
+
+  const kata = cari.trim().toLowerCase();
+  const pesertaTampil = kata
+    ? peserta.filter((p) => {
+        const teks = `${p.nama || ''} ${p.email || ''} ${LABEL[p.status] || ''}`.toLowerCase();
+        return teks.includes(kata);
+      })
+    : peserta;
 
   function mulaiEdit(p) {
     setEditEmail(p.email);
@@ -46,20 +55,36 @@ export default function DaftarPeserta({ peserta, sibuk, progres, onKirim, onSemu
       </p>
 
       {peserta.length > 0 && (
-        <div className="btns" style={{ marginTop: 0 }}>
-          {sibuk ? (
-            <button type="button" onClick={onBerhenti}>Berhenti ({progres})</button>
-          ) : (
-            <button type="button" disabled={!sisa} onClick={onSemua}>
-              Kirim ke Semua{sisa ? ` (${sisa})` : ''}
-            </button>
+        <>
+          <div className="cari-penerima">
+            <input
+              type="search"
+              value={cari}
+              onChange={(e) => setCari(e.target.value)}
+              placeholder="Cari nama, email, atau status..."
+              aria-label="Cari penerima"
+            />
+          </div>
+          {kata && (
+            <p className="hint cari-hasil">
+              {pesertaTampil.length} dari {peserta.length} penerima ditemukan.
+            </p>
           )}
-          <button type="button" className="alt" disabled={sibuk} onClick={onHapusSemua}>Hapus Semua</button>
-        </div>
+          <div className="btns" style={{ marginTop: 0 }}>
+            {sibuk ? (
+              <button type="button" onClick={onBerhenti}>Berhenti ({progres})</button>
+            ) : (
+              <button type="button" disabled={!sisa} onClick={onSemua}>
+                Kirim ke Semua{sisa ? ` (${sisa})` : ''}
+              </button>
+            )}
+            <button type="button" className="alt" disabled={sibuk} onClick={onHapusSemua}>Hapus Semua</button>
+          </div>
+        </>
       )}
 
       <div className="daftar">
-        {peserta.map((p) => {
+        {pesertaTampil.map((p) => {
           const kerja = p.status === 'mengirim';
           const sedangEdit = editEmail === p.email;
           return (
@@ -111,6 +136,9 @@ export default function DaftarPeserta({ peserta, sibuk, progres, onKirim, onSemu
             </div>
           );
         })}
+        {peserta.length > 0 && pesertaTampil.length === 0 && (
+          <p className="empty">Penerima tidak ditemukan.</p>
+        )}
       </div>
     </section>
   );
